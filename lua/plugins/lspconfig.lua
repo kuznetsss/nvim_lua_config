@@ -74,7 +74,7 @@ local setup_ls = function()
       'clangd',
       '--clang-tidy',
       '--background-index',
-      '-j=6',
+      '-j=8',
       '--header-insertion=never',
       '--offset-encoding=utf-16',
     },
@@ -83,7 +83,7 @@ local setup_ls = function()
       enable = true,
       lsRanges = true,
     },
-    filetypes = { 'h', 'hh', 'c', 'cc', 'cpp', 'objc', 'objcpp' },
+    filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda' },
     init_options = { clangdFileStatus = true },
     capabilities = capabilities,
   }
@@ -128,7 +128,7 @@ local setup_ls = function()
   vim.lsp.config.rust_analyzer = {
     on_init = function(client)
       client.config.settings['rust-analyzer'].cargo =
-        { features = 'all', all_targets = true }
+      { features = 'all', all_targets = true }
     end,
     capabilities = capabilities,
     settings = {
@@ -150,8 +150,8 @@ local setup_ls = function()
       nixd = {
         nixpkgs = {
           expr = 'import (builtins.getFlake "'
-            .. vim.env.HOME
-            .. '/.config/nix/").inputs.nixpkgs { }',
+              .. vim.env.HOME
+              .. '/.config/nix/").inputs.nixpkgs { }',
         },
         formatting = {
           command = { 'nixfmt' },
@@ -159,13 +159,13 @@ local setup_ls = function()
         options = {
           home_manager = {
             expr = '(builtins.getFlake ("'
-              .. vim.env.HOME
-              .. '/.config/nix/")).homeConfigurations.mac.options',
+                .. vim.env.HOME
+                .. '/.config/nix/")).homeConfigurations.mac.options',
           },
           nixos = {
             expr = '(builtins.getFlake ("'
-              .. vim.env.HOME
-              .. '/.config/nix/")).nixosConfigurations.ivan.options',
+                .. vim.env.HOME
+                .. '/.config/nix/")).nixosConfigurations.ivan.options',
           },
         },
       },
