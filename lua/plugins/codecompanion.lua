@@ -1,8 +1,3 @@
-local overrides = require('utils').override('local.codecompanion', {
-  acp = {},
-  adapter = 'copilot',
-})
-
 return {
   'olimorris/codecompanion.nvim',
   version = '*',
@@ -11,20 +6,6 @@ return {
     'nvim-treesitter/nvim-treesitter',
   },
   opts = {
-    adapters = {
-      http = {
-        copilot = function()
-          return require('codecompanion.adapters').extend('copilot', {
-            schema = {
-              model = {
-                default = 'claude-sonnet-4.6',
-              },
-            },
-          })
-        end,
-      },
-      acp = overrides.acp,
-    },
     display = {
       action_palette = { provider = 'snacks' },
       chat = { show_reasoning = false },
@@ -43,7 +24,7 @@ return {
         },
       },
       chat = {
-        adapter = overrides.adapter,
+        adapter = 'claude_code',
         keymaps = {
           send = {
             modes = { n = '<CR>', i = '<C-CR>' },
@@ -54,10 +35,10 @@ return {
         },
       },
       inline = {
-        adapter = 'copilot',
+        adapter = 'claude_code',
       },
       cmd = {
-        adapter = 'copilot',
+        adapter = 'claude_code',
       },
     },
   },
